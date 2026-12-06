@@ -165,6 +165,7 @@ export default function BusayoExperience({ config }: Props) {
                 </div>
                 <div className="mt-4 flex items-center justify-center gap-1.5" aria-label="Photo progress">
                   {photos.map((photo, index) => <span key={photo.src} className={`h-1 rounded-full transition-all duration-500 ${photoIndex === index ? "w-7 bg-sky-200" : "w-1.5 bg-white/30"}`} />)}
+                </div>
               </div>
             </PageFrame>
           )}
