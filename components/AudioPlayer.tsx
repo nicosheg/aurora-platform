@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useMusic } from "@/contexts/MusicContext";
 
-type Props = { src: string; fallbackSrc?: string; label?: string };
+type Props = { src: string; fallbackSrc?: string; label?: string; title?: string };
 
-export default function AudioPlayer({ src, fallbackSrc, label = "Voice Message" }: Props) {
+export default function AudioPlayer({ src, fallbackSrc, label = "Voice Message", title }: Props) {
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -70,7 +70,7 @@ export default function AudioPlayer({ src, fallbackSrc, label = "Voice Message" 
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card mx-auto w-full max-w-md p-5 sm:p-6">
-      <p className="mb-4 text-center text-xs uppercase tracking-[.2em] text-white/60">{label}</p>
+      {title && <h3 className="mb-2 text-center font-serif text-xl text-white">{title}</h3>}\n      <p className="mb-4 text-center text-xs uppercase tracking-[.2em] text-white/60">{label}</p>
       <div className="flex items-center gap-4">
         <motion.button
           type="button"

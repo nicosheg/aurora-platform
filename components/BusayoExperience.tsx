@@ -68,7 +68,7 @@ export default function BusayoExperience({ config }: Props) {
     <main className="relative h-[100svh] w-screen overflow-hidden bg-[#100b16] text-white selection:bg-rose-200 selection:text-[#170d17]">
       <div className="pointer-events-none fixed inset-0 opacity-90" style={{ background: "radial-gradient(ellipse at 50% -8%, rgba(242,153,190,.28), transparent 48%), radial-gradient(ellipse at 100% 70%, rgba(222,173,255,.14), transparent 38%), radial-gradient(ellipse at 0% 85%, rgba(255,207,157,.12), transparent 35%)" }} />
       <div className="pointer-events-none fixed inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 15% 20%, white 0 1px, transparent 1.5px), radial-gradient(circle at 80% 30%, white 0 1px, transparent 1.5px), radial-gradient(circle at 60% 80%, white 0 1px, transparent 1.5px)", backgroundSize: "170px 170px, 230px 230px, 190px 190px" }} />
-      {musicUrl && <MusicToggle musicUrl={musicUrl} />}
+      {musicUrl && <MusicToggle musicUrl={musicUrl} startOnFirstInteraction={false} />}
 
       <header className="absolute left-0 right-0 top-0 z-40 flex items-center justify-between px-5 py-4 sm:px-9">
         <span className="font-serif text-lg tracking-wide text-rose-50">Busayo<span className="text-rose-300">.</span></span>

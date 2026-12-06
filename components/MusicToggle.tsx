@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 import { useMusic } from "@/contexts/MusicContext";
 
 type Stage = "opening" | "middle" | "ending";
-type Props = { musicUrl?: string; musicTracks?: Partial<Record<Stage, string>>; stage?: Stage };
+type Props = { musicUrl?: string; musicTracks?: Partial<Record<Stage, string>>; stage?: Stage; startOnFirstInteraction?: boolean };
 
-export default function MusicToggle({ musicUrl, musicTracks, stage = "opening" }: Props) {
+export default function MusicToggle({ musicUrl, musicTracks, stage = "opening", startOnFirstInteraction = true }: Props) {
   const [playing, setPlaying] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const { setAudioRef, startMusic } = useMusic();
   const src = musicTracks?.[stage] || musicUrl || "";
@@ -15,6 +16,25 @@ export default function MusicToggle({ musicUrl, musicTracks, stage = "opening" }
   useEffect(() => {
     if (audioRef.current) setAudioRef(audioRef.current);
   }, [setAudioRef]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !src) return;
+    audio.pause();
+    audio.src = src;
+    audio.load();
+    if (hasInteracted) void startMusic();
+  }, [src, hasInteracted, startMusic]);
+
+  useEffect(() => {
+    if (!startOnFirstInteraction || !src) return;
+    const start = () => {
+      setHasInteracted(true);
+      void startMusic();
+    };
+    document.addEventListener("pointerdown", start, { once: true });
+    return () => document.removeEventListener("pointerdown", start);
+  }, [startOnFirstInteraction, src, startMusic]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -36,8 +56,8 @@ export default function MusicToggle({ musicUrl, musicTracks, stage = "opening" }
       setPlaying(false);
       return;
     }
-    const started = await startMusic();
-    setPlaying(started);
+    setHasInteracted(true);
+    setPlaying(await startMusic());
   };
 
   if (!src) return null;
