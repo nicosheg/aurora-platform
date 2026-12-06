@@ -2,116 +2,181 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import AudioPlayer from "@/components/AudioPlayer";
+import MusicToggle from "@/components/MusicToggle";
+import { useMusic } from "@/contexts/MusicContext";
+
+type Props = { config?: { musicUrl?: string } };
 
 const photos = [
   { src: "/experiences/busayo/photos/1796136514219.jpg", caption: "The beginning of this little journey." },
   { src: "/experiences/busayo/photos/1796136506933.jpg", caption: "A little older, still unmistakably Ayo." },
   { src: "/experiences/busayo/photos/1796136495285.jpg", caption: "Another page in the story." },
-  { src: "/experiences/busayo/photos/1796136500957.jpg", caption: "Growing into her own light." },
+  { src: "/experiences/busayo/photos/1796136500957.jpg", caption: "Growing into your own light." },
   { src: "/experiences/busayo/photos/1796136526337.jpg", caption: "The confidence was always there." },
   { src: "/experiences/busayo/photos/1796136518258.jpg", caption: "A collection of little moments." },
   { src: "/experiences/busayo/photos/1796136538004.jpg", caption: "Beautiful, and she knows it." },
-  { src: "/experiences/busayo/photos/1796136521430.jpg", caption: "And here she is today." }
+  { src: "/experiences/busayo/photos/1796136521430.jpg", caption: "And here you are today." }
 ];
 
-function AudioMemory({ title, note, src }: { title: string; note: string; src: string }) {
-  return <div className="rounded-3xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl">
-    <p className="text-xs uppercase tracking-[.22em] text-sky-200/65">{note}</p>
-    <h3 className="mt-2 font-serif text-xl text-white">{title}</h3>
-    <audio className="mt-4 w-full" controls preload="metadata" src={src}>Your browser does not support audio playback.</audio>
-  </div>;
+const pages = ["Welcome", "Memories", "Our story", "Your voice", "Together", "A letter"];
+
+function PageFrame({ children, eyebrow, title, onNext, onBack, nextLabel = "Continue" }: {
+  children: React.ReactNode;
+  eyebrow: string;
+  title: string;
+  onNext?: () => void;
+  onBack?: () => void;
+  nextLabel?: string;
+}) {
+  return (
+    <section className="relative flex h-[100svh] min-h-[620px] w-screen flex-col items-center overflow-y-auto overflow-x-hidden px-5 pb-8 pt-16 text-center sm:px-8">
+      <div className="mb-3 text-[10px] uppercase tracking-[.3em] text-rose-100/60">{eyebrow}</div>
+      <h2 className="max-w-3xl font-serif text-3xl font-light leading-tight text-white sm:text-5xl">{title}</h2>
+      <div className="my-auto flex w-full max-w-3xl flex-col items-center py-7">{children}</div>
+      <div className="flex w-full max-w-3xl items-center justify-between gap-4 pb-2">
+        {onBack ? <button type="button" onClick={onBack} className="rounded-full border border-white/15 px-5 py-2.5 text-xs text-white/60 transition hover:bg-white/10">← Back</button> : <span />}
+        {onNext && <button type="button" onClick={onNext} className="rounded-full border border-rose-100/30 bg-rose-100/10 px-6 py-2.5 text-xs text-rose-50 transition hover:bg-rose-100/20">{nextLabel} →</button>}
+      </div>
+    </section>
+  );
 }
 
-export default function BusayoExperience() {
-  const [opened, setOpened] = useState(false);
-  const [selected, setSelected] = useState<number | null>(null);
+export default function BusayoExperience({ config }: Props) {
+  const [page, setPage] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const { startMusic } = useMusic();
+  const musicUrl = config?.musicUrl || "";
+  const goTo = (nextPage: number) => {
+    setDirection(nextPage > page ? 1 : -1);
+    setPage(Math.max(0, Math.min(pages.length - 1, nextPage)));
+  };
 
-  return <main className="min-h-screen overflow-hidden bg-[#071522] text-white selection:bg-sky-200 selection:text-[#071522]">
-    <div className="pointer-events-none fixed inset-0 opacity-70" style={{ background: "radial-gradient(ellipse at 50% -10%, rgba(74,153,207,.24), transparent 48%), radial-gradient(ellipse at 100% 65%, rgba(139,190,221,.09), transparent 35%)" }} />
-    <nav className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-10">
-      <span className="font-serif text-lg tracking-wide text-sky-100">Busayo<span className="text-sky-300">.</span></span>
-      <span className="text-[10px] uppercase tracking-[.25em] text-white/40">December 06 · Twenty</span>
-    </nav>
+  const enterGift = () => {
+    if (musicUrl) void startMusic();
+    goTo(1);
+  };
 
-    <section className="relative z-10 flex min-h-[82svh] flex-col items-center justify-center px-6 py-20 text-center">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="mb-8 rounded-full border border-sky-200/20 bg-sky-100/[.06] px-4 py-2 text-[10px] uppercase tracking-[.3em] text-sky-100/70">A little world made for you</motion.div>
-      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .3 }} className="text-sm tracking-[.2em] text-sky-100/55">HAPPY 20TH BIRTHDAY</motion.p>
-      <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .45, duration: 1 }} className="mt-4 font-serif text-6xl font-light tracking-tight sm:text-8xl">Busayo<span className="text-sky-300">.</span></motion.h1>
-      <p className="mt-5 max-w-md text-sm leading-7 text-white/55 sm:text-base">For Ayo — a collection of photographs, songs, memories and a few words from a friend who is glad your paths crossed.</p>
-      <motion.button whileTap={{ scale: .97 }} onClick={() => { setOpened(true); document.getElementById("begin")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-10 rounded-full border border-sky-100/30 bg-sky-100/10 px-7 py-3 text-sm text-sky-50 transition hover:bg-sky-100/15">Open your birthday gift <span aria-hidden>↗</span></motion.button>
-      <span className="mt-16 text-[10px] uppercase tracking-[.25em] text-white/25">Made with care · Nicholas</span>
-    </section>
+  const variants = {
+    enter: (move: number) => ({ x: move > 0 ? "100%" : "-100%", opacity: 0.7 }),
+    center: { x: "0%", opacity: 1 },
+    exit: (move: number) => ({ x: move > 0 ? "-100%" : "100%", opacity: 0.7 })
+  };
 
-    <div id="begin" className="relative z-10 mx-auto max-w-3xl px-5 pb-24 sm:px-8">
-      <section className="py-16 text-center">
-        <p className="text-xs uppercase tracking-[.25em] text-sky-200/60">01 · Ayo, through the years</p>
-        <h2 className="mt-4 font-serif text-3xl font-light sm:text-5xl">Growing into your own light.</h2>
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/50">A little timeline told through the pictures. From the youngest chapter to the woman celebrating twenty today.</p>
-      </section>
+  return (
+    <main className="relative h-[100svh] w-screen overflow-hidden bg-[#100b16] text-white selection:bg-rose-200 selection:text-[#170d17]">
+      <div className="pointer-events-none fixed inset-0 opacity-90" style={{ background: "radial-gradient(ellipse at 50% -8%, rgba(242,153,190,.28), transparent 48%), radial-gradient(ellipse at 100% 70%, rgba(222,173,255,.14), transparent 38%), radial-gradient(ellipse at 0% 85%, rgba(255,207,157,.12), transparent 35%)" }} />
+      <div className="pointer-events-none fixed inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 15% 20%, white 0 1px, transparent 1.5px), radial-gradient(circle at 80% 30%, white 0 1px, transparent 1.5px), radial-gradient(circle at 60% 80%, white 0 1px, transparent 1.5px)", backgroundSize: "170px 170px, 230px 230px, 190px 190px" }} />
+      {musicUrl && <MusicToggle musicUrl={musicUrl} />}
 
-      <div className="space-y-7">
-        {photos.map((photo, i) => <motion.button key={photo.src} type="button" onClick={() => setSelected(i)} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .6 }} className="group block w-full overflow-hidden rounded-[1.7rem] border border-white/10 bg-white/[.04] text-left">
-          <div className="relative overflow-hidden">
-            <img src={photo.src} alt={`Busayo, memory ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} className="max-h-[72svh] w-full object-contain bg-black/20 transition duration-700 group-hover:scale-[1.015]" />
-            <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-[10px] tracking-[.2em] text-white/80 backdrop-blur">0{i + 1} / 08</span>
-          </div>
-          <p className="px-5 py-4 font-serif text-lg text-white/85">{photo.caption}</p>
-        </motion.button>)}
+      <header className="absolute left-0 right-0 top-0 z-40 flex items-center justify-between px-5 py-4 sm:px-9">
+        <span className="font-serif text-lg tracking-wide text-rose-50">Busayo<span className="text-rose-300">.</span></span>
+        <span className="text-[9px] uppercase tracking-[.24em] text-white/45">December 06 · Twenty</span>
+      </header>
+
+      <div className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/25 px-3 py-2 backdrop-blur-xl">
+        {pages.map((name, index) => (
+          <button key={name} type="button" onClick={() => goTo(index)} aria-label={`Go to ${name}`} aria-current={page === index ? "step" : undefined} className={`h-1.5 rounded-full transition-all duration-300 ${page === index ? "w-7 bg-rose-200" : "w-1.5 bg-white/35 hover:bg-white/70"}`} />
+        ))}
+        <span className="ml-1 text-[9px] tabular-nums text-white/45">{page + 1}/06</span>
       </div>
 
-      <section className="py-24 text-center">
-        <p className="text-xs uppercase tracking-[.25em] text-sky-200/60">02 · Where it started</p>
-        <h2 className="mt-4 font-serif text-3xl font-light sm:text-5xl">It started at a classroom window.</h2>
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/65">I still remember meeting you in SS1 at Iganmode Grammar School. You came to my classroom window, and that small moment became the beginning of a friendship I would come to value. We spent time together at school, and life has since taken us into more calls, messages and conversations. I want you to know that I value those conversations and the friendship we have shared.</p>
-      </section>
+      <AnimatePresence initial={false} custom={direction} mode="wait">
+        <motion.div
+          key={page}
+          custom={direction}
+          variants={variants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ x: { type: "spring", stiffness: 230, damping: 28 }, opacity: { duration: 0.22 } }}
+          className="absolute inset-0 z-10"
+        >
+          {page === 0 && (
+            <section className="flex h-[100svh] min-h-[620px] w-screen flex-col items-center justify-center px-6 text-center">
+              <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="mb-7 rounded-full border border-rose-100/25 bg-rose-100/[.07] px-5 py-2 text-[9px] uppercase tracking-[.34em] text-rose-50/75">A little world made for you</motion.div>
+              <p className="text-xs tracking-[.3em] text-rose-100/65">HAPPY 20TH BIRTHDAY</p>
+              <h1 className="mt-4 font-serif text-6xl font-light tracking-tight text-white sm:text-8xl">Busayo<span className="text-rose-300">.</span></h1>
+              <p className="mt-6 max-w-md text-sm leading-7 text-white/60 sm:text-base">For Ayo — a collection of photographs, songs, memories and a few words from a friend who is glad your paths crossed.</p>
+              <motion.button type="button" whileTap={{ scale: .96 }} onClick={enterGift} className="mt-10 rounded-full border border-rose-100/35 bg-gradient-to-r from-rose-200/20 via-fuchsia-200/15 to-amber-100/20 px-8 py-4 text-sm text-white shadow-[0_0_45px_rgba(244,166,196,.16)] backdrop-blur-xl transition hover:border-rose-100/60 hover:bg-rose-100/20">Step into ur birthday gift <span aria-hidden>↗</span></motion.button>
+              <span className="absolute bottom-12 text-[9px] uppercase tracking-[.28em] text-white/30">Made with care · Nicholas</span>
+            </section>
+          )}
 
-      <section className="py-16">
-        <div className="text-center">
-          <p className="text-xs uppercase tracking-[.25em] text-sky-200/60">03 · A little soundtrack</p>
-          <h2 className="mt-4 font-serif text-3xl font-light sm:text-5xl">Your voice, in my memories.</h2>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/50">Some memories are better heard than seen. These are songs you shared by singing them.</p>
-        </div>
-        <div className="mt-9 space-y-4">
-          <AudioMemory title="A song Ayo loves" note="Sung by Ayo · A song close to her heart" src="/experiences/busayo/audio/PTT-20260810-WA0048.opus" />
-          <AudioMemory title="A song for friendship" note="Sung by Ayo · A song she sang for me" src="/experiences/busayo/audio/PTT-20260810-WA0050.opus" />
-          <AudioMemory title="A birthday song for you" note="Sung by Nicholas · A little birthday gift" src="/experiences/busayo/audio/nicholas-birthday-song.aac" />
-        </div>
-      </section>
+          {page === 1 && (
+            <PageFrame eyebrow="01 · Ayo, through the years" title="Growing into your own light." onBack={() => goTo(0)} onNext={() => goTo(2)} nextLabel="Our story">
+              <div className="w-full max-w-lg">
+                <div className="overflow-hidden rounded-[2rem] border border-white/15 bg-white/[.06] p-2 shadow-2xl shadow-fuchsia-950/30 backdrop-blur-xl">
+                  <img src={photos[photoIndex].src} alt={`Busayo memory ${photoIndex + 1}`} loading="eager" className="h-[42svh] min-h-[230px] w-full rounded-[1.5rem] bg-black/20 object-contain" />
+                  <div className="flex items-center justify-between gap-3 px-3 py-4 text-left">
+                    <p className="font-serif text-base text-white/85">{photos[photoIndex].caption}</p>
+                    <span className="shrink-0 text-[10px] tracking-widest text-rose-100/55">{String(photoIndex + 1).padStart(2, "0")} / 08</span>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between">
+                  <button type="button" onClick={() => setPhotoIndex(i => (i + photos.length - 1) % photos.length)} className="rounded-full border border-white/15 px-5 py-2 text-xs text-white/65">← Previous</button>
+                  <div className="flex gap-1.5">{photos.map((photo, index) => <button key={photo.src} type="button" onClick={() => setPhotoIndex(index)} aria-label={`Show memory ${index + 1}`} className={`h-1.5 rounded-full transition-all ${photoIndex === index ? "w-5 bg-rose-200" : "w-1.5 bg-white/35"}`} />)}</div>
+                  <button type="button" onClick={() => setPhotoIndex(i => (i + 1) % photos.length)} className="rounded-full border border-white/15 px-5 py-2 text-xs text-white/65">Next →</button>
+                </div>
+              </div>
+            </PageFrame>
+          )}
 
-      <section className="py-20 text-center">
-        <p className="text-xs uppercase tracking-[.25em] text-sky-200/60">04 · A little more of us</p>
-        <h2 className="mt-4 font-serif text-3xl font-light sm:text-5xl">Not enough pictures. Still a memory.</h2>
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/50">We didn't get many pictures together, so I made this one. It is an imagined composite — not an old photograph.</p>
-        <img src="/experiences/busayo/together/file_00000000101881f4b779a47de8ac926f.png" alt="A deliberately created composite of Busayo and Nicholas" loading="lazy" className="mx-auto mt-8 max-h-[70svh] w-full rounded-3xl border border-white/10 object-contain" />
-      </section>
+          {page === 2 && (
+            <PageFrame eyebrow="02 · Where it started" title="It started at a classroom window." onBack={() => goTo(1)} onNext={() => goTo(3)} nextLabel="Hear the memories">
+              <div className="max-w-xl rounded-[2rem] border border-white/10 bg-white/[.055] p-7 text-left shadow-2xl backdrop-blur-2xl sm:p-9">
+                <p className="font-serif text-lg leading-8 text-white/85 sm:text-xl">I still remember meeting you in SS1 at Iganmode Grammar School. You came to my classroom window, and that small moment became the beginning of a friendship I would come to value.</p>
+                <p className="mt-5 text-sm leading-8 text-white/60">We spent time together at school, and life has since taken us into more calls, messages and conversations. I want you to know that I value those conversations and the friendship we have shared.</p>
+              </div>
+            </PageFrame>
+          )}
 
-      <section className="py-20">
-        <div className="rounded-[2rem] border border-sky-100/15 bg-gradient-to-br from-sky-100/[.09] to-white/[.025] p-7 shadow-2xl shadow-black/20 sm:p-10">
-          <p className="text-xs uppercase tracking-[.25em] text-sky-200/60">05 · A letter from Nicholas</p>
-          <h2 className="mt-4 font-serif text-3xl font-light sm:text-4xl">Dear Ayo,</h2>
-          <div className="mt-7 space-y-5 text-sm leading-8 text-white/70">
-            <p>I still remember when you came to my classroom window at Iganmode Grammar School. I didn't know that small moment would become the beginning of a friendship I would come to value.</p>
-            <p>We haven't had as much time together physically in the last couple of years, and most of our communication happens through calls and messages now. But I want you to know that I've always valued you, our conversations and the friendship we've shared.</p>
-            <p>I hope this new year brings you happiness, peace, confidence and opportunities. Keep believing in yourself, keep enjoying your beauty (because we know you never forget to remind us 😄), and don't give up on the things you dream of becoming. Whether it's modelling, hair or the path you're studying now, I hope you give yourself room to grow into all the possibilities ahead.</p>
-            <p>Happy birthday, Ayo. I'm glad we met.</p>
-          </div>
-          <p className="mt-9 font-serif text-xl text-sky-100">— Nicholas</p>
-        </div>
-      </section>
+          {page === 3 && (
+            <PageFrame eyebrow="03 · A little soundtrack" title="Your voice, in my memories." onBack={() => goTo(2)} onNext={() => goTo(4)} nextLabel="A memory of us">
+              <div className="w-full max-w-xl space-y-4">
+                <p className="mx-auto mb-5 max-w-lg text-sm leading-7 text-white/55">Some memories are better heard than seen. These are songs you shared by singing them.</p>
+                <div className="rounded-[1.7rem] border border-white/10 bg-white/[.045] p-4 text-left">
+                  <p className="mb-3 font-serif text-lg text-white">A song Ayo loves</p>
+                  <AudioPlayer src="/experiences/busayo/audio/PTT-20260810-WA0048.opus" fallbackSrc="/experiences/busayo/audio/PTT-20260810-WA0048.mp3" label="Sung by Ayo · A song close to her heart" />
+                </div>
+                <div className="rounded-[1.7rem] border border-white/10 bg-white/[.045] p-4 text-left">
+                  <p className="mb-3 font-serif text-lg text-white">A song for friendship</p>
+                  <AudioPlayer src="/experiences/busayo/audio/PTT-20260810-WA0050.opus" fallbackSrc="/experiences/busayo/audio/PTT-20260810-WA0050.mp3" label="Sung by Ayo · A song she sang for me" />
+                </div>
+                <div className="rounded-[1.7rem] border border-white/10 bg-white/[.045] p-4 text-left">
+                  <p className="mb-3 font-serif text-lg text-white">A birthday song for you</p>
+                  <AudioPlayer src="/experiences/busayo/audio/nicholas-birthday-song.aac" fallbackSrc="/experiences/busayo/audio/nicholas-birthday-song.mp3" label="Sung by Nicholas · A little birthday gift" />
+                </div>
+              </div>
+            </PageFrame>
+          )}
 
-      <section className="py-24 text-center">
-        <p className="text-xs uppercase tracking-[.25em] text-sky-200/60">December 6, 2026</p>
-        <h2 className="mt-5 font-serif text-5xl font-light leading-tight sm:text-7xl">Happy 20th,<br/><span className="text-sky-200">Busayo.</span></h2>
-        <p className="mx-auto mt-6 max-w-md text-sm leading-7 text-white/55">May twenty be kind to you. Keep dreaming, keep creating, keep becoming. And never lose the confidence to be beautifully yourself.</p>
-        <div className="mt-12 text-[10px] uppercase tracking-[.3em] text-white/25">A birthday keepsake · Made by Nicholas</div>
-      </section>
-    </div>
+          {page === 4 && (
+            <PageFrame eyebrow="04 · A little more of us" title="Not enough pictures. Still a memory." onBack={() => goTo(3)} onNext={() => goTo(5)} nextLabel="Read my letter">
+              <div className="w-full max-w-2xl rounded-[2rem] border border-rose-100/20 bg-gradient-to-br from-rose-100/[.11] via-white/[.04] to-fuchsia-100/[.08] p-3 shadow-[0_25px_90px_rgba(0,0,0,.38)] backdrop-blur-xl sm:p-5">
+                <img src="/experiences/busayo/together/file_00000000101881f4b779a47de8ac926f.png" alt="A deliberately created composite of Busayo and Nicholas" loading="eager" decoding="async" className="mx-auto max-h-[58svh] min-h-[220px] w-full rounded-[1.5rem] object-contain" />
+                <p className="px-3 pb-2 pt-4 text-xs leading-6 text-white/55">We didn't get many pictures together, so I made this one. It is an imagined composite — not an old photograph.</p>
+              </div>
+            </PageFrame>
+          )}
 
-    <AnimatePresence>
-      {selected !== null && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelected(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-xl">
-        <button type="button" aria-label="Close photograph" onClick={() => setSelected(null)} className="absolute right-5 top-5 rounded-full border border-white/20 px-4 py-2 text-sm text-white/70">Close ×</button>
-        <motion.img initial={{ scale: .96 }} animate={{ scale: 1 }} src={photos[selected].src} alt={`Busayo memory ${selected + 1}`} className="max-h-[88svh] max-w-full object-contain" />
-      </motion.div>}
-    </AnimatePresence>
-  </main>;
+          {page === 5 && (
+            <PageFrame eyebrow="05 · A letter from Nicholas" title="Dear Ayo," onBack={() => goTo(4)} nextLabel="Back to the beginning" onNext={() => goTo(0)}>
+              <div className="max-w-xl rounded-[2rem] border border-rose-100/15 bg-gradient-to-br from-rose-100/[.10] to-white/[.035] p-7 text-left shadow-2xl backdrop-blur-2xl sm:p-10">
+                <div className="space-y-4 text-sm leading-8 text-white/75">
+                  <p>I still remember when you came to my classroom window at Iganmode Grammar School. I didn't know that small moment would become the beginning of a friendship I would come to value.</p>
+                  <p>We haven't had as much time together physically in the last couple of years, and most of our communication happens through calls and messages now. But I want you to know that I've always valued you, our conversations and the friendship we've shared.</p>
+                  <p>I hope this new year brings you happiness, peace, confidence and opportunities. Keep believing in yourself, keep enjoying your beauty (because we know you never forget to remind us 😄), and don't give up on the things you dream of becoming. Whether it's modelling, hair or the path you're studying now, I hope you give yourself room to grow into all the possibilities ahead.</p>
+                  <p>Happy birthday, Ayo. I'm glad we met.</p>
+                </div>
+                <p className="mt-8 font-serif text-xl text-rose-100">— Nicholas</p>
+              </div>
+              <p className="mt-5 font-serif text-3xl text-rose-100 sm:text-4xl">Happy 20th, Busayo.</p>
+            </PageFrame>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </main>
+  );
 }

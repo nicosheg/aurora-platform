@@ -45,7 +45,7 @@ export default function ExperiencePage({ params }: { params: { experience: strin
     </div>
   );
 
-  if (params.experience === "busayo") return <BusayoExperience />;
+  if (params.experience === "busayo") return <BusayoExperience config={config} />;
   if (config.theme === "storybook") return <SixteenthChapter config={config} />;
   if (config.theme === "legacy") return <LegacyExperience config={config} />;
   if (config.theme === "tribute") return <TributeExperience config={config} />;
