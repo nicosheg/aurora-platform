@@ -1,0 +1,25 @@
+{
+  "name": "Busayo",
+  "birthdayDate": "2026-12-06",
+  "senderName": "Nicholas",
+  "theme": "busayo",
+  "unlockSchedule": {
+    "morning": "00:00",
+    "afternoon": "00:00",
+    "evening": "00:00"
+  },
+  "colors": {
+    "primary": "#8bc9ed",
+    "accent": "#d9efff",
+    "background": "#071522",
+    "text": "#f5faff",
+    "glass": "rgba(225, 243, 255, 0.06)"
+  },
+  "chapters": {
+    "one": { "greeting": "Ayo, through the years", "message": "Growing into your own light.", "photos": [] },
+    "two": { "title": "It started at a classroom window", "subtitle": "Iganmode Grammar School · SS1", "timeline": [] },
+    "three": { "letter": [], "voiceMessageUrl": "", "videoUrl": "", "finalSurprise": "Happy 20th birthday, Busayo." }
+  },
+  "easterEggs": [],
+  "musicUrl": ""
+}
