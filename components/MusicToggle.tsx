@@ -8,7 +8,7 @@ type Props = { musicUrl?: string; musicTracks?: Partial<Record<Stage, string>>; 
 
 export default function MusicToggle({ musicUrl, musicTracks, stage = "opening", startOnFirstInteraction = true }: Props) {
   const [playing, setPlaying] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
+  const interactedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const { setAudioRef, startMusic } = useMusic();
   const src = musicTracks?.[stage] || musicUrl || "";
@@ -23,13 +23,13 @@ export default function MusicToggle({ musicUrl, musicTracks, stage = "opening", 
     audio.pause();
     audio.src = src;
     audio.load();
-    if (hasInteracted) void startMusic();
-  }, [src, hasInteracted, startMusic]);
+    if (interactedRef.current) void startMusic();
+  }, [src, startMusic]);
 
   useEffect(() => {
     if (!startOnFirstInteraction || !src) return;
     const start = () => {
-      setHasInteracted(true);
+      interactedRef.current = true;
       void startMusic();
     };
     document.addEventListener("pointerdown", start, { once: true });
@@ -56,7 +56,7 @@ export default function MusicToggle({ musicUrl, musicTracks, stage = "opening", 
       setPlaying(false);
       return;
     }
-    setHasInteracted(true);
+    interactedRef.current = true;
     setPlaying(await startMusic());
   };
 
