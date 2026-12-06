@@ -136,18 +136,9 @@ export default function BusayoExperience({ config }: Props) {
             <PageFrame eyebrow="03 · A little soundtrack" title="Your voice, in my memories." onBack={() => goTo(2)} onNext={() => goTo(4)} nextLabel="A memory of us">
               <div className="w-full max-w-xl space-y-4">
                 <p className="mx-auto mb-5 max-w-lg text-sm leading-7 text-white/55">Some memories are better heard than seen. These are songs you shared by singing them.</p>
-                <div className="rounded-[1.7rem] border border-white/10 bg-white/[.045] p-4 text-left">
-                  <p className="mb-3 font-serif text-lg text-white">A song Ayo loves</p>
-                  <AudioPlayer src="/experiences/busayo/audio/PTT-20260810-WA0048.opus" fallbackSrc="/experiences/busayo/audio/PTT-20260810-WA0048.mp3" label="Sung by Ayo · A song close to her heart" />
-                </div>
-                <div className="rounded-[1.7rem] border border-white/10 bg-white/[.045] p-4 text-left">
-                  <p className="mb-3 font-serif text-lg text-white">A song for friendship</p>
-                  <AudioPlayer src="/experiences/busayo/audio/PTT-20260810-WA0050.opus" fallbackSrc="/experiences/busayo/audio/PTT-20260810-WA0050.mp3" label="Sung by Ayo · A song she sang for me" />
-                </div>
-                <div className="rounded-[1.7rem] border border-white/10 bg-white/[.045] p-4 text-left">
-                  <p className="mb-3 font-serif text-lg text-white">A birthday song for you</p>
-                  <AudioPlayer src="/experiences/busayo/audio/nicholas-birthday-song.aac" fallbackSrc="/experiences/busayo/audio/nicholas-birthday-song.mp3" label="Sung by Nicholas · A little birthday gift" />
-                </div>
+                <AudioPlayer title="A song Ayo loves" src="/experiences/busayo/audio/PTT-20260810-WA0048.opus" fallbackSrc="/experiences/busayo/audio/PTT-20260810-WA0048.mp3" label="Sung by Ayo · A song close to her heart" />
+                <AudioPlayer title="A song for friendship" src="/experiences/busayo/audio/PTT-20260810-WA0050.opus" fallbackSrc="/experiences/busayo/audio/PTT-20260810-WA0050.mp3" label="Sung by Ayo · A song she sang for me" />
+                <AudioPlayer title="A birthday song for you" src="/experiences/busayo/audio/nicholas-birthday-song.aac" fallbackSrc="/experiences/busayo/audio/nicholas-birthday-song.mp3" label="Sung by Nicholas · A little birthday gift" />
               </div>
             </PageFrame>
           )}
