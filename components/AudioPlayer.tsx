@@ -49,7 +49,15 @@ export default function AudioPlayer({ src, fallbackSrc, label = "Voice Message",
     } catch {
       restoreVolume();
       setPlaying(false);
-      setFailed(true);
+      if (fallbackSrc && !usedFallback) {
+        setUsedFallback(true);
+        setActiveSrc(fallbackSrc);
+        setProgress(0);
+        setCurrentTime(0);
+        setDuration(0);
+      } else {
+        setFailed(true);
+      }
     }
   };
 
