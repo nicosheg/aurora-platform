@@ -114,12 +114,12 @@ export default function BusayoExperience() {
       <section className="music-panel my-14 grid items-center gap-7 rounded-[2.2rem] p-7 sm:p-10 md:grid-cols-[1fr_auto]">
         <div>
           <p className="eyebrow">04 · Set the mood</p>
-          <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">A soundtrack for your little world.</h2>
-          <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">Tap play when you're ready. The music waits for you — it won't start unexpectedly.</p>
+          <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">A birthday song to set the mood.</h2>
+          <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">Tap play when you're ready. This is the birthday song Nicholas made for you; it won't start unexpectedly.</p>
         </div>
         <div className="music-disc" aria-hidden>♫</div>
         <div className="md:col-span-2">
-          <audio className="music-audio block w-full" controls preload="none" src={`${root}/music/birthday-soundtrack.mp3`} onError={() => setMusicFailed(true)}>Your browser does not support audio playback.</audio>
+          <audio className="music-audio block w-full" controls preload="none" src={`${root}/audio/nicholas-birthday-song.mp3`} onError={() => setMusicFailed(true)}>Your browser does not support audio playback.</audio>
           {musicFailed && <p className="mt-2 text-xs text-rose-200">The soundtrack could not load. The other recordings are separate.</p>}
         </div>
       </section>
