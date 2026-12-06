@@ -11,7 +11,7 @@ export interface BirthdayConfig {
 }
 export interface ExperienceConfig {
   name: string; birthdayDate: string; senderName: string;
-  theme: "romantic" | "storybook" | "minimal" | "fantasy" | "galaxy" | "legacy" | "tribute" | "fiftieth";
+  theme: "romantic" | "storybook" | "minimal" | "fantasy" | "galaxy" | "legacy" | "tribute" | "fiftieth" | "busayo";
   unlockSchedule: UnlockSchedule;
   colors: { primary: string; accent: string; background: string; text: string; glass: string; };
   chapters: { one: { greeting: string; message: string; photos: MemoryPhoto[]; }; two: { title: string; subtitle: string; timeline: TimelineMemory[]; }; three: { letter: string[]; voiceMessageUrl: string; videoUrl: string; finalSurprise: string; }; };
