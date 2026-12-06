@@ -72,8 +72,8 @@ export default function BusayoExperience() {
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/50">Some memories are better heard than seen. These are songs you shared by singing them.</p>
         </div>
         <div className="mt-9 space-y-4">
-          <AudioMemory title="A song from Ayo · 01" note="Sung by Ayo · Recording one" src="/experiences/busayo/audio/PTT-20260810-WA0048.opus" />
-          <AudioMemory title="A song from Ayo · 02" note="Sung by Ayo · Recording two" src="/experiences/busayo/audio/PTT-20260810-WA0050.opus" />
+          <AudioMemory title="A song Ayo loves" note="Sung by Ayo · A song close to her heart" src="/experiences/busayo/audio/PTT-20260810-WA0048.opus" />
+          <AudioMemory title="A song for friendship" note="Sung by Ayo · A song she sang for me" src="/experiences/busayo/audio/PTT-20260810-WA0050.opus" />
           <AudioMemory title="A birthday song for you" note="Sung by Nicholas · A little birthday gift" src="/experiences/busayo/audio/nicholas-birthday-song.aac" />
         </div>
       </section>
