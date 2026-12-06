@@ -6,6 +6,7 @@ import SixteenthChapter from "@/components/SixteenthChapter";
 import LegacyExperience from "@/components/LegacyExperience";
 import TributeExperience from "@/components/TributeExperience";
 import FiftiethExperience from "@/components/FiftiethExperience";
+import BusayoExperience from "@/components/BusayoExperience";
 import uncleGregConfig from "@/experiences/unclegreg/config.json";
 
 const BUILTIN: Record<string, ExperienceConfig> = {
@@ -44,6 +45,7 @@ export default function ExperiencePage({ params }: { params: { experience: strin
     </div>
   );
 
+  if (params.experience === "busayo") return <BusayoExperience />;
   if (config.theme === "storybook") return <SixteenthChapter config={config} />;
   if (config.theme === "legacy") return <LegacyExperience config={config} />;
   if (config.theme === "tribute") return <TributeExperience config={config} />;
